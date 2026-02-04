@@ -37,6 +37,7 @@ import { AuthDialog } from '@/components/AuthDialog'
 import { WelcomeBanner } from '@/components/WelcomeBanner'
 import { ActiveChallengesWidget } from '@/components/ActiveChallengesWidget'
 import { LoadingFallback } from '@/components/LoadingFallback'
+import { EventsListSkeleton, TrainersListSkeleton, TrainerDashboardSkeleton, MarketplaceSkeleton } from '@/components/LoadingSkeletons'
 
 // Import secondary features
 import { FollowingList } from '@/components/FollowingList'
@@ -109,6 +110,7 @@ import { ActivityBadge } from '@/components/BadgeCollection'
 
 import { SPHERES, BADGES } from '@/lib/data'
 import { mockBackend } from '@/lib/mockBackend'
+import { setCanonicalUrl } from '@/lib/seo'
 import { 
   getDailyChallenge,
   getWeeklyChallenge,
@@ -338,8 +340,26 @@ function App() {
   const [distanceFilter, setDistanceFilter] = useState('all')
   const [levelFilter, setLevelFilter] = useState('all')
   const [sortBy, setSortBy] = useState('distance')
+  const [eventsListLoaded, setEventsListLoaded] = useState(false)
+  const [trainersListLoaded, setTrainersListLoaded] = useState(false)
 
   const notificationSystem = useNotifications()
+
+  useEffect(() => {
+    setCanonicalUrl('/')
+  }, [])
+
+  useEffect(() => {
+    if (activeTab !== 'events') return
+    const t = setTimeout(() => setEventsListLoaded(true), 400)
+    return () => clearTimeout(t)
+  }, [activeTab])
+
+  useEffect(() => {
+    if (activeTab !== 'trainers') return
+    const t = setTimeout(() => setTrainersListLoaded(true), 400)
+    return () => clearTimeout(t)
+  }, [activeTab])
 
   const [eventForm, setEventForm] = useState({
     title: '',
@@ -1203,7 +1223,8 @@ function App() {
     })
 
     toast.success('Komentarz dodany!', {
-      description: '+2 energii'
+      description: '+2 energii',
+      action: { label: 'Zobacz wpis', onClick: () => handleTabChange('feed') }
     })
   }
 
@@ -1410,7 +1431,10 @@ function App() {
     
     updateDailyActivity()
     toast.success('Dołączono do wydarzenia!', {
-      description: '+5 energii profilu'
+      description: event ? `${event.title} – ${event.date} o ${event.time}` : '+5 energii profilu',
+      action: event
+        ? { label: 'Szczegóły', onClick: () => { setSelectedEvent(event); setShowEventDetailsDialog(true) } }
+        : undefined
     })
   }
 
@@ -1837,7 +1861,8 @@ function App() {
     }
     
     toast.success('Obserwujesz użytkownika!', {
-      description: '+5 punktów'
+      description: '+5 punktów',
+      action: { label: 'Zobacz profil', onClick: () => handleViewUserProfile(userId) }
     })
   }
 
@@ -3401,6 +3426,20 @@ function App() {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
         setShowCommandPalette((current) => !current)
+        return
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === 'n') {
+        e.preventDefault()
+        handleTabChange('feed')
+        return
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === 'e') {
+        e.preventDefault()
+        setShowEventDialog(true)
+        return
+      }
+      if (e.key === 'Escape') {
+        setShowCommandPalette(false)
       }
     }
 
@@ -3572,7 +3611,10 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col body-ambient scrollbar-thin">
+      <a href="#main-content" className="skip-link">
+        Przejdź do treści
+      </a>
       {showLiveSession && activeLiveSession && (
         <div className="fixed inset-0 z-50 bg-background">
           <LiveTrainingSession
@@ -4188,7 +4230,7 @@ function App() {
           </aside>
         )}
 
-        <main className="flex-1 px-3 sm:px-4 lg:px-6 py-6 sm:py-8 lg:py-12">
+        <main id="main-content" className="flex-1 px-3 sm:px-4 lg:px-6 py-6 sm:py-8 lg:py-12" tabIndex={-1}>
           <div className="space-y-6 sm:space-y-8 max-w-7xl mx-auto">
             {isTrainerMode ? (
               <div key="trainer-mode" className="space-y-6 sm:space-y-8">
@@ -4212,7 +4254,7 @@ function App() {
                       </Button>
                     </div>
 
-                    <Suspense fallback={<LoadingFallback />}>
+                    <Suspense fallback={<TrainerDashboardSkeleton />}>
                       <TrainerDashboard
                         trainerId={userProfile?.name || 'current-trainer'}
                         trainerName={userProfile?.name || 'Trener'}
@@ -4385,7 +4427,7 @@ function App() {
 
                   {activeTab === 'marketplace' && (
                     <div className="animate-fade-in">
-                      <Suspense fallback={<LoadingFallback />}>
+                      <Suspense fallback={<MarketplaceSkeleton />}>
                         <Marketplace
                           products={mockDigitalProducts}
                           streams={mockLiveStreams}
@@ -4738,6 +4780,10 @@ function App() {
                               </div>
                             </CardHeader>
                             <CardContent>
+                              {!eventsListLoaded ? (
+                                <EventsListSkeleton />
+                              ) : (
+                                <>
                               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {mockEvents
                                   .filter(e => e.sphereId === selectedSphere)
@@ -4769,10 +4815,12 @@ function App() {
                                   />
                                 </div>
                               )}
+                                </>
+                              )}
                             </CardContent>
                           </Card>
                           
-                          {mockEvents.filter(e => e.sphereId === selectedSphere).length > 0 && (
+                          {eventsListLoaded && mockEvents.filter(e => e.sphereId === selectedSphere).length > 0 && (
                             <Card className="bg-gradient-to-br from-primary/5 to-secondary/5 border-primary/20">
                               <CardHeader>
                                 <CardTitle className="text-base flex items-center gap-2">
@@ -4920,6 +4968,9 @@ function App() {
                             </CardDescription>
                           </CardHeader>
                           <CardContent>
+                            {!trainersListLoaded ? (
+                              <TrainersListSkeleton />
+                            ) : (
                             <div className="grid md:grid-cols-2 gap-4">
                               {mockTrainers.map(trainer => (
                                 <TrainerCard
@@ -4930,6 +4981,7 @@ function App() {
                                 />
                               ))}
                             </div>
+                            )}
                           </CardContent>
                         </Card>
 
@@ -5764,7 +5816,7 @@ function App() {
                 </TabsContent>
 
                 <TabsContent value="marketplace" className="space-y-6 animate-fade-in">
-                  <Suspense fallback={<LoadingFallback />}>
+                  <Suspense fallback={<MarketplaceSkeleton />}>
                     <Marketplace
                       products={mockDigitalProducts}
                       streams={mockLiveStreams}

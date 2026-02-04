@@ -10,12 +10,13 @@ export function Footer({ onShowPrivacy, onShowTerms }: FooterProps = {}) {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="w-full border-t bg-card mt-12">
+    <footer className="w-full border-t border-border/80 bg-card mt-12 relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" aria-hidden />
       <div className="w-full max-w-7xl mx-auto px-4 py-8">
         <div className="grid md:grid-cols-3 gap-8 mb-6">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg energy-gradient flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg energy-gradient flex items-center justify-center shadow-sm">
                 <Sparkle size={18} weight="fill" className="text-white" />
               </div>
               <h3 className="font-bold text-lg">StyleSphere</h3>
@@ -53,19 +54,25 @@ export function Footer({ onShowPrivacy, onShowTerms }: FooterProps = {}) {
           
           <div className="flex gap-4">
             {onShowTerms && (
-              <button onClick={onShowTerms} className="hover:text-foreground transition-colors underline">
+              <button
+                onClick={onShowTerms}
+                className="link-animated text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
                 Regulamin
               </button>
             )}
             {onShowPrivacy && (
-              <button onClick={onShowPrivacy} className="hover:text-foreground transition-colors underline">
+              <button
+                onClick={onShowPrivacy}
+                className="link-animated text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
                 Polityka prywatności
               </button>
             )}
           </div>
-          
+
           <p className="flex items-center gap-1">
-            Stworzone z <Heart size={14} weight="fill" className="text-red-500" /> dla społeczności
+            Stworzone z <Heart size={14} weight="fill" className="text-red-500 inline-block" /> dla społeczności
           </p>
         </div>
       </div>

@@ -102,18 +102,19 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="relative overflow-hidden py-20 sm:py-32 lg:py-40">
-        <div className="absolute inset-0 gradient-mesh opacity-30"></div>
-        <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-3xl animate-float"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-secondary/10 blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute top-1/2 left-1/2 w-96 h-96 rounded-full bg-accent/10 blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+      {/* Hero – aurora + gradient title + CTA glow */}
+      <section className="relative overflow-hidden py-20 sm:py-32 lg:py-40 aurora-bg">
+        <div className="absolute inset-0 gradient-mesh opacity-20" aria-hidden="true" />
+        <div className="absolute inset-0" aria-hidden="true">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/15 blur-3xl parallax-float" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-secondary/15 blur-3xl parallax-float" style={{ animationDelay: '1.5s' }} />
+          <div className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-accent/10 blur-3xl parallax-float" style={{ animationDelay: '3s' }} />
         </div>
 
         <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-8 max-w-5xl mx-auto animate-fade-in">
+          <div className="text-center space-y-8 max-w-5xl mx-auto stagger-slide-up">
             <div className="inline-block animate-scale-in">
-              <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 smooth-corners premium-gradient glow-on-hover flex items-center justify-center depth-4 mx-auto">
+              <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 smooth-corners premium-gradient glow-on-hover flex items-center justify-center depth-4 mx-auto cta-glow">
                 <Sparkle size={80} weight="fill" className="text-white drop-shadow-2xl" />
               </div>
             </div>
@@ -126,7 +127,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                 </Badge>
               </div>
 
-              <h1 className="text-5xl sm:text-6xl lg:text-8xl font-bold text-gradient drop-shadow-lg leading-tight">
+              <h1 className="text-5xl sm:text-6xl lg:text-8xl font-bold gradient-text-animated drop-shadow-lg leading-tight">
                 Odkryj swoją sferę
               </h1>
 
@@ -139,7 +140,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
               <Button
                 size="lg"
                 onClick={onGetStarted}
-                className="w-full sm:w-auto text-lg h-16 px-10 premium-button smooth-corners depth-3 premium-gradient text-white hover:scale-105 transition-transform group"
+                className="w-full sm:w-auto text-lg h-16 px-10 premium-button smooth-corners premium-gradient text-white cta-glow group"
               >
                 <RocketLaunch size={28} className="mr-3 group-hover:rotate-12 transition-transform" weight="bold" />
                 Rozpocznij przygodę
@@ -148,7 +149,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full sm:w-auto text-lg h-16 px-10 premium-button smooth-corners"
+                className="w-full sm:w-auto text-lg h-16 px-10 premium-button smooth-corners border-2"
               >
                 <Globe size={28} className="mr-3" weight="duotone" />
                 Zobacz jak działa
@@ -188,9 +189,9 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 stagger-fade-in">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 stagger-slide-up">
             {features.map((feature, index) => (
-              <div key={index}>
+              <div key={index} className="perspective-card">
                 <Card className={`luxury-card elevated-hover border-2 border-transparent hover:border-primary/20 group relative overflow-hidden ultra-smooth h-full bg-gradient-to-br ${feature.gradient}`}>
                   <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <CardContent className="relative p-6 space-y-4 h-full flex flex-col">
@@ -277,11 +278,11 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
       </section>
 
       <section className="py-20 sm:py-32 bg-gradient-to-br from-primary via-secondary to-accent relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 opacity-10" aria-hidden="true">
           <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OSA0IDQgNCA0LTEuNzkgNC00em0wLTEwYzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHptMC0xMGMwLTIuMjEtMS43OS00LTQtNHMtNCAxLjc5LTQgNCAxLjc5IDQgNCA0IDQtMS43OSA0LTR6TTI0IDM0YzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHptMC0xMGMwLTIuMjEtMS43OS00LTQtNHMtNCAxLjc5LTQgNCAxLjc5IDQgNCA0IDQtMS43OSA0LTR6bTAtMTBjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OSA0IDQgNCA0LTEuNzkgNC00ek0xMiAzNGMwLTIuMjEtMS43OS00LTQtNHMtNCAxLjc5LTQgNCAxLjc5IDQgNCA0IDQtMS43OSA0LTR6bTAtMTBjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OSA0IDQgNCA0LTEuNzkgNC00em0wLTEwYzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHoiLz48L2c+PC9nPjwvc3ZnPg==')]"></div>
         </div>
         <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-8 max-w-4xl mx-auto animate-fade-in">
+          <div className="text-center space-y-8 max-w-4xl mx-auto stagger-slide-up">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white drop-shadow-lg">
               Gotowy na zmianę?
             </h2>

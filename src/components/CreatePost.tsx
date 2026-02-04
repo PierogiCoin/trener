@@ -11,7 +11,7 @@ import { ImageUpload } from './ImageUpload'
 interface CreatePostProps {
   userName: string
   userSpheres: string[]
-  onCreatePost: (content: string, sphereId?: string, imageUrl?: string) => void
+  onCreatePost: (content: string, sphereId?: string, imageUrl?: string) => void | Promise<void>
 }
 
 export function CreatePost({ userName, userSpheres, onCreatePost }: CreatePostProps) {
@@ -19,15 +19,20 @@ export function CreatePost({ userName, userSpheres, onCreatePost }: CreatePostPr
   const [selectedSphere, setSelectedSphere] = useState<string>('')
   const [imageUrl, setImageUrl] = useState<string>()
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!content.trim()) return
-    
-    onCreatePost(content, selectedSphere || undefined, imageUrl)
-    setContent('')
-    setSelectedSphere('')
-    setImageUrl(undefined)
-    setIsExpanded(false)
+    setIsSubmitting(true)
+    try {
+      await Promise.resolve(onCreatePost(content, selectedSphere || undefined, imageUrl))
+      setContent('')
+      setSelectedSphere('')
+      setImageUrl(undefined)
+      setIsExpanded(false)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const initials = userName
@@ -101,9 +106,10 @@ export function CreatePost({ userName, userSpheres, onCreatePost }: CreatePostPr
                     <Button 
                       size="sm"
                       onClick={handleSubmit}
-                      disabled={!content.trim()}
+                      disabled={!content.trim() || isSubmitting}
+                      className={isSubmitting ? 'button-loading' : ''}
                     >
-                      Opublikuj
+                      {isSubmitting ? 'Publikowanie…' : 'Opublikuj'}
                     </Button>
                   </div>
                 </div>

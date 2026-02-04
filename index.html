@@ -3,40 +3,70 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="StyleSphere - platforma łącząca pasjonatów aktywnego stylu życia. Odkryj wydarzenia, trenuj z najlepszymi i rozwijaj się w swojej sferze.">
-    <meta name="theme-color" content="#855DD6">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <title>StyleSphere – Odkryj swoją sferę aktywnego życia | Trenerzy, wydarzenia, społeczność</title>
+    <meta name="description" content="StyleSphere łączy pasjonatów aktywnego stylu życia: znajdź trenerów, dołącz do wydarzeń sportowych, buduj nawyki i zdobywaj osiągnięcia. Darmowe konto, lokalna społeczność." />
+    <meta name="keywords" content="trening, fitness, trener personalny, wydarzenia sportowe, aktywność, społeczność, cele treningowe, wyzwania, ranking, Polska" />
+    <meta name="author" content="StyleSphere" />
+    <meta name="theme-color" content="#855DD6" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://stylesphere.pl/" />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="StyleSphere" />
+    <meta property="og:title" content="StyleSphere – Odkryj swoją sferę aktywnego życia" />
+    <meta property="og:description" content="Platforma łącząca pasjonatów aktywnego stylu życia. Trenerzy, wydarzenia, wyzwania i społeczność w jednym miejscu." />
+    <meta property="og:url" content="https://stylesphere.pl/" />
+    <meta property="og:image" content="https://stylesphere.pl/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StyleSphere – Odkryj swoją sferę aktywnego życia" />
+    <meta name="twitter:description" content="Platforma łącząca pasjonatów aktywnego stylu życia. Trenerzy, wydarzenia, wyzwania i społeczność." />
+    <meta name="twitter:image" content="https://stylesphere.pl/og-image.png" />
     
     <!-- Performance -->
-    <meta name="format-detection" content="telephone=no">
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     
     <!-- PWA -->
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="StyleSphere">
-    
-    <title>StyleSphere - Odkryj swoją sferę aktywnego życia</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="StyleSphere" />
     
     <!-- Preconnect for faster font loading -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <!-- Preload critical font -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" as="style">
-    
-    <!-- Font with display=swap for better LCP -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" as="style" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     
     <!-- Styles -->
     <link href="/src/main.css" rel="stylesheet" />
     
-    <!-- Viewport optimization for mobile -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <!-- JSON-LD: WebSite (dla wyszukiwarek) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "StyleSphere",
+      "description": "Platforma łącząca pasjonatów aktywnego stylu życia. Trenerzy personalni, wydarzenia sportowe, wyzwania i społeczność.",
+      "url": "https://stylesphere.pl/",
+      "inLanguage": "pl",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://stylesphere.pl/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
 </head>
 
-<body>
+<body class="scrollbar-thin">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 </body>

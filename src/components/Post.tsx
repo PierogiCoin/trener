@@ -128,6 +128,7 @@ export function Post({ post, currentUserName, onAddReaction, onAddComment, onLik
               src={post.imageUrl} 
               alt="Post image" 
               className="w-full h-auto"
+              loading="lazy"
             />
           </div>
         )}

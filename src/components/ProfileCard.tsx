@@ -52,6 +52,7 @@ export function ProfileCard({ profile, onNavigate }: ProfileCardProps) {
               src={profile.coverPhoto} 
               alt="Cover" 
               className="w-full h-full object-cover"
+              loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/90"></div>
           </div>
@@ -322,6 +323,7 @@ export function ProfileCard({ profile, onNavigate }: ProfileCardProps) {
                     src={photo}
                     alt={`Gallery ${index + 1}`}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover/photo:scale-110"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover/photo:bg-black/20 transition-colors duration-300" />
                 </button>

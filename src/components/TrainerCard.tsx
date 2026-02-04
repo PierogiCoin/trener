@@ -20,7 +20,7 @@ export function TrainerCard({ trainer, onBookSession, onViewProfile }: TrainerCa
     .slice(0, 2)
 
   return (
-    <Card className="hover:shadow-lg transition-shadow">
+    <Card className="luxury-card card-hover perspective-card overflow-hidden border-2 border-transparent hover:border-primary/15 transition-all duration-300">
       <CardHeader className="space-y-3">
         <div className="flex items-start gap-3">
           <Avatar className="w-14 h-14">

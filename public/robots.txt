@@ -1,0 +1,10 @@
+# StyleSphere - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap (zastąp domeną produkcyjną)
+Sitemap: https://stylesphere.pl/sitemap.xml
+
+# Opcjonalnie: wyłącz podkatalogi API lub panelu (jeśli kiedyś będą)
+# Disallow: /api/
+# Disallow: /admin/

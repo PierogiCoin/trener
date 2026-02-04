@@ -27,7 +27,7 @@ export function EnhancedEventCard({
   const isFull = spotsLeft <= 0
 
   return (
-    <Card className="hover:shadow-lg transition-all duration-300 card-hover group">
+    <Card className="luxury-card card-hover perspective-card overflow-hidden border-2 border-transparent hover:border-primary/15 transition-all duration-300 group">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
           <CardTitle className="text-lg leading-tight line-clamp-2 group-hover:text-primary transition-colors cursor-pointer" onClick={onViewDetails}>

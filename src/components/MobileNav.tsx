@@ -133,16 +133,19 @@ export function MobileNav({
             
             return (
               <div key={item.value} className="relative group">
+                {isActive && (
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-gradient-to-b from-primary to-secondary" aria-hidden />
+                )}
                 <Button
                   variant={isActive ? 'default' : 'ghost'}
-                  className="w-full justify-start h-12 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className={`w-full justify-start h-12 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed relative ${isActive ? 'pl-4 shadow-sm' : ''}`}
                   disabled={item.disabled}
                   onClick={() => !item.disabled && handleNavClick(item.value)}
                 >
                   <Icon 
                     size={20} 
                     weight={iconWeight as any}
-                    className={`mr-3 transition-transform group-hover:scale-110 ${item.value === 'goals' ? 'text-primary' : ''}`}
+                    className={`mr-3 transition-transform group-hover:scale-110 shrink-0 ${isActive ? 'text-primary-foreground' : ''} ${item.value === 'goals' && !isActive ? 'text-primary' : ''}`}
                   />
                   <span className="flex-1 text-left">{item.label}</span>
                   {item.disabled && item.requiresSpheres && (

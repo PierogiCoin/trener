@@ -34,9 +34,9 @@ export function SphereCard({ sphere, isSelected, onClick }: SphereCardProps) {
 
   return (
     <Card 
-      className={`sphere-card cursor-pointer relative overflow-hidden border-2 group transform-gpu ${
+      className={`sphere-card perspective-card cursor-pointer relative overflow-hidden border-2 group transform-gpu ${
         isSelected 
-          ? 'ring-4 ring-offset-2 border-transparent shadow-floating animate-scale-in' 
+          ? 'ring-4 ring-offset-2 border-transparent shadow-floating animate-scale-in holographic-border' 
           : 'border-border hover:border-primary/40 hover:shadow-lifted'
       }`}
       style={{
@@ -50,6 +50,7 @@ export function SphereCard({ sphere, isSelected, onClick }: SphereCardProps) {
             src={sphere.coverImage} 
             alt={sphere.name}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/95"></div>
           {isSelected && (

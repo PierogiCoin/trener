@@ -99,6 +99,7 @@ export function MyLibrary({
                                 src={product.coverImage} 
                                 alt={product.title}
                                 className="w-full h-full object-cover"
+                                loading="lazy"
                               />
                             </div>
                           ) : (
@@ -170,6 +171,7 @@ export function MyLibrary({
                                   src={stream.coverImage} 
                                   alt={stream.title}
                                   className="w-full h-full object-cover"
+                                  loading="lazy"
                                 />
                               </div>
                             ) : (
@@ -259,6 +261,7 @@ export function MyLibrary({
                                   src={stream.coverImage} 
                                   alt={stream.title}
                                   className="w-full h-full object-cover"
+                                  loading="lazy"
                                 />
                                 <div className="absolute inset-0 flex items-center justify-center bg-black/40">
                                   <Play size={32} weight="fill" className="text-white" />

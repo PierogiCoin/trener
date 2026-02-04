@@ -51,8 +51,8 @@ export function WelcomeBanner({ userName }: WelcomeBannerProps) {
           transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
           className="mb-6"
         >
-          <Card className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 border-primary/20 shadow-lg overflow-hidden relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5 animate-shimmer" />
+          <Card className="luxury-card bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 border-primary/20 shadow-lg overflow-hidden relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5 animate-shimmer" aria-hidden />
             <CardContent className="pt-6 relative z-10">
               <div className="flex items-start justify-between mb-4">
                 <div>
@@ -80,7 +80,7 @@ export function WelcomeBanner({ userName }: WelcomeBannerProps) {
                 </Button>
               </div>
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4 stagger-slide-up">
                 {steps.map((step, index) => {
                   const Icon = step.icon
                   return (
@@ -88,7 +88,7 @@ export function WelcomeBanner({ userName }: WelcomeBannerProps) {
                       key={index}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.1, duration: 0.3 }}
+                      transition={{ delay: index * 0.08, duration: 0.35 }}
                       className="flex items-start gap-3 p-3 bg-background/50 smooth-corners hover:bg-background/70 transition-all duration-200 group cursor-default"
                     >
                       <div className="w-8 h-8 smooth-corners bg-gradient-to-br from-background to-background/80 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
