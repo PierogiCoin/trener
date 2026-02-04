@@ -1,0 +1,1 @@
+PWA icons needed - add pwa-192x192.png and pwa-512x512.png to /public
